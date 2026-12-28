@@ -14,3 +14,16 @@ Or click on the dropdown to see a list of complete or incomplete records in the 
 
 - The rules are in `script.js`.
 - The data is invented.
+
+### What it looks like when it runs:
+
+The report starts like this:
+
+...
+Course Review Report
+Review Summary
+Total Reviews: 6 | Complete: 3 | Incomplete: 3 | Showing: 6
+...
+
+It goes on with a list of course reviews and lists the Course Number, the instructor, and whether or not it is complete.
+...
