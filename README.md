@@ -1,8 +1,8 @@
 # Capstone-Course-Review-Program
 
-# Job tracker
+# Course Review Report
 
-Shows a Monday report of my active job applications.
+Shows a report for course reviews that are complete or incomplete when run.
 
 ## How to run it
 
