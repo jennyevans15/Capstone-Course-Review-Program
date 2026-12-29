@@ -1,11 +1,10 @@
-<script>
 const reviews = [
-  {facultyName: "John Smith", courseNumber: "BU101", status: "complete", replied: true},
-  {facultyName: "Pam Jones", courseNumber: "MA121", status: "incomplete", replied: true},
-  {facultyName: "Henry Jackson", courseNumber: "MT150", status: "complete", replied: false},
-  {facultyName: "Shirley Temple", courseNumber: "IT250", status: "incomplete", replied: false},
-  {facultyName: "Mickey Mouse", courseNumber: "MA465", status: "complete", replied: true},
-  {facultyName: "Donald Duck", courseNumber: "SM250", status: "incomplete", replied: true}
+  {facultyName: "John Smith", courseNumber: "BU101", academicTerm: "Fall 2026", status: "complete", replied: true},
+  {facultyName: "Pam Jones", courseNumber: "MA121", academicTerm: "Fall 2026", status: "incomplete", replied: true},
+  {facultyName: "Henry Jackson", courseNumber: "MT150", academicTerm: "Fall 2026", status: "complete", replied: false},
+  {facultyName: "Shirley Temple", courseNumber: "IT250", academicTerm: "Fall 2026", status: "incomplete", replied: false},
+  {facultyName: "Mickey Mouse", courseNumber: "MA465", academicTerm: "Fall 2026", status: "complete", replied: true},
+  {facultyName: "Donald Duck", courseNumber: "SM250", academicTerm: "Fall 2026", status: "incomplete", replied: true}
 ];
 
 const report = document.querySelector("#report");
@@ -15,15 +14,15 @@ const resetButton = document.querySelector("#reset");
 
 function drawReport(filteredReviews = reviews) {
 
-   report.innerHTML = "";
+  report.innerHTML = "";
 
-    const total = reviews.length;
+   const total = reviews.length;
 
-    const complete = reviews.filter(function(review) {
+  const complete = reviews.filter(function(review) {
     return review.status === "complete";
   }).length;
 
-    const incomplete = reviews.filter(function(review) {
+   const incomplete = reviews.filter(function(review) {
     return review.status === "incomplete";
   }).length;
 
@@ -33,7 +32,7 @@ function drawReport(filteredReviews = reviews) {
     " | Incomplete: " + incomplete +
     " | Showing: " + filteredReviews.length;
 
-  if (filteredReviews.length === 0) {
+    if (filteredReviews.length === 0) {
     const li = document.createElement("li");
     li.textContent = "No matching course reviews found.";
     report.appendChild(li);
@@ -45,11 +44,13 @@ function drawReport(filteredReviews = reviews) {
     const li = document.createElement("li");
 
     li.textContent =
-      review.courseNumber +
-      " - " +
-      review.facultyName +
-      " - " +
-      review.status;
+  review.academicTerm +
+  " | " +
+  review.courseNumber +
+  " | " +
+  review.facultyName +
+  " | " +
+  review.status;
 
     report.appendChild(li);
 
@@ -65,6 +66,8 @@ form.addEventListener("submit", function(event) {
 
   const status = document.querySelector("#status").value;
 
+  const academicTerm = document.querySelector("#academicTerm").value;
+
   const filteredReviews = reviews.filter(function(review) {
 
     const matchesCourse =
@@ -75,7 +78,11 @@ form.addEventListener("submit", function(event) {
       status === "all" ||
       review.status === status;
 
-    return matchesCourse && matchesStatus;
+    const matchesacademicTerm =
+      term === "all" ||
+      review.academicTerm === academicTerm;
+
+    return matchesCourse && matchesStatus && matchesacademicTerm;
 
   });
 
@@ -86,11 +93,16 @@ form.addEventListener("submit", function(event) {
 resetButton.addEventListener("click", function() {
 
   document.querySelector("#courseNumber").value = "";
+
   document.querySelector("#status").value = "all";
+
+  document.querySelector("#term").value = "all";
 
   drawReport();
 
 });
 
-drawReport();
-</script>
+document.addEventListener("DOMContentLoaded", function() {
+  drawReport();
+});
+
