@@ -12,51 +12,28 @@ This is a report for administration to review what course reviews have been comp
 4. Review status (complete or incomplete)
 5. Faculty reply status (true or false)
 
+### How to run it
+
+1. Access the report via the live page: (https://jennyevans15.github.io/Capstone-Course-Review-Program/)
+2. The page shows the Review Summary, Course Review List, and the Search and Filter Courses Section.  The course review list shows a list of courses, the instructor, the academic term, and whether the review was complete or not.
+3. In the search section, in the course number box, type "MA121" and click search.  The course review list should list only this course.
+
 ### What it looks like when it runs:
 
-1. Store the faculty course review information in a list.
+Review Summary
+Total Reviews: 6 | Complete: 3 | Incomplete: 3 | Showing: 1
 
-2. When the program starts:
-    Count the total number of reviews.
-    Count how many reviews are complete.
-    Count how many reviews are incomplete.
+Course Review List
+Fall 2026 | MA121 | Pam Jones | incomplete
 
-3. Display a summary showing:
-    Total reviews
-    Complete reviews
-    Incomplete reviews
-    Number of reviews currently displayed
+Search and Filter Courses
+Course Number: 
+ma121
 
-4. Display each course review with:
-    Course number
-    Faculty name
-    Review status
+Review Status: 
+All Reviews
 
-5. Allow the user to search for a course:
-    Read the course number entered.
-    Read the review status selected.
+Academic Term: 
+All Terms
 
-6. Check each review:
-    IF the course number matches the search
-    AND the review status matches the selected filter
-        Include the review in the results.
-    ELSE
-        Do not include the review.
-
-7. Display the matching reviews.
-
-8. IF no reviews match:
-    Display "No matching course reviews found."
-
-9. When the user selects "Show All":
-    Clear the course number search.
-    Reset the status filter.
-    Display all course reviews.
-
-OUTPUT:
-    Course Review Report
-    Summary of complete and incomplete reviews
-    List of matching faculty course reviews
-    Message when no reviews match
-
-END
+Search Show All
