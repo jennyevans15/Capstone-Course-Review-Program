@@ -102,7 +102,6 @@ resetButton.addEventListener("click", function() {
 
 });
 
-drawReport();
 
 
 document.addEventListener("DOMContentLoaded", function() {
